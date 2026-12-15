@@ -193,4 +193,15 @@ ALL_FILES = {
         "version": None,
         "agent": "xxxc",
     },
+    "grip": {
+        "path": "/RUTA/PUBLICA/DEL/FTP/2026-11/grip1101.tx1",
+        "kind": "grip",
+        "visibility": "public",
+        "year": 2026,
+        "month": 11,
+        "day": 1,
+        "extension": ".tx1",
+        "version": "000",
+        "agent": None,
+    },
 }
