@@ -78,6 +78,7 @@ class FileKind(str, enum.Enum):
     CURT = "curt"
     FRONTERAS = "fronteras"
     GRIP = "grip"
+    TDIA_SIS = "tdia_sis"
 
     # LDCBMR = "ldcbmr"
     # PUBFC = "pubfc"

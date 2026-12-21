@@ -204,4 +204,15 @@ ALL_FILES = {
         "version": "000",
         "agent": None,
     },
+    "tdia_sis": {
+        "path": "/RUTA/PUBLICA/DEL/FTP/2026-10/tdia_sis1001.tx1",
+        "kind": "tdia_sis",
+        "visibility": "public",
+        "year": 2026,
+        "month": 10,
+        "day": 1,
+        "extension": ".tx1",
+        "version": "000",
+        "agent": None,
+    },
 }

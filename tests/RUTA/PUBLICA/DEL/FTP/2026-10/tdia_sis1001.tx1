@@ -1,0 +1,20 @@
+CODIGO;DESCRIPCION;VALOR
+VRFP;Valor a pagar por regulación primaria de frecuencia;152340871.25
+VTAF;Tarifa FAZNI;1.9134
+ALYH;Aportes ley 99 de 1993 para hidráulicos;9.8721
+ALYT;Aportes ley 99 de 1993 para térmicos;4.1037
+CMCA;Costo de Operación y Mantenimiento (COM) carbón;21.4510
+CMGA;Costo de Operación y Mantenimiento (COM) gas;16.2875
+CUAG;Costo unitario por Servicio Regulación Secundaria Frecuencia (AGC);14.6602
+MIFA;Meta de inflación anual;3.00
+CMOT;Costo de Operación y Mantenimiento (COM) otros combustibles;19.0348
+OCVH;Otros costos variables hidráulicos;15.7290
+OCVT;Otros costos variables térmicos;8.9314
+OCVIF;Otros costos variables para recursos inflexibles;6.2051
+CERD;CERE mensual empleado para liquidación diaria;92.4418
+TCAP;TRM utilizada para el cálculo del CAP;3912.57
+IPCA;IPC base para la actualización del COM de carbón;142.18
+IPGA;IPC base para la actualización del COM de gas;142.18
+IPOT;IPC base para la actualización del COM de otros combustibles;142.18
+IPCO;IPC del mes en curso para el cálculo del COM;151.64
+IPP;IPP del mes en curso para la liquidación diaria;163.29
