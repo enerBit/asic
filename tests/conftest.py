@@ -204,7 +204,7 @@ ALL_FILES = {
         "version": "000",
         "agent": None,
     },
-    # Muestra armada con la especificación de XM (2.1.41); reemplazar por el archivo real.
+    # Muestra armada con la especificacion de XM (2.1.41); reemplazar por el archivo real.
     "tdia_sis": {
         "path": "/RUTA/PUBLICA/DEL/FTP/2026-10/tdia_sis1001.tx1",
         "kind": "tdia_sis",

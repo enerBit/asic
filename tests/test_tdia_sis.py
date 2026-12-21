@@ -9,7 +9,7 @@ from asic.files.file import pattern_to_template
 
 from .conftest import ALL_FILES, TESTFILES
 
-# Códigos de la especificación de XM (2.1.41 TDIA_SISMMDD.TXn).
+# Codigos de la especificacion de XM (2.1.41 TDIA_SISMMDD.TXn).
 CODIGOS = {
     "VRFP",
     "VTAF",
@@ -88,7 +88,7 @@ def test_tdia_sis_preprocess_values(tdia_sis_file: TDIA_SIS, local_tdia_sis_file
     assert data.loc["TCAP", "VALOR"] == pytest.approx(3912.57)
     assert data.loc["VRFP", "VALOR"] == pytest.approx(152340871.25)
     # Las descripciones con tildes se leen bien (cp1252).
-    assert data.loc["ALYH", "DESCRIPCION"] == "Aportes ley 99 de 1993 para hidráulicos"
+    assert data.loc["ALYH", "DESCRIPCION"] == "Aportes ley 99 de 1993 para hidr\u00e1ulicos"
 
 
 @pytest.mark.parametrize(
@@ -104,7 +104,7 @@ def test_tdia_sis_preprocess_values(tdia_sis_file: TDIA_SIS, local_tdia_sis_file
     ],
 )
 def test_tdia_sis_any_month_and_version(remote_path, year, month, day, version):
-    """Se reconoce cualquier mes y versión (TX1, TX2, TXR, TXF, TXA, TXn), con el guion bajo."""
+    """Se reconoce cualquier mes y version (TX1, TX2, TXR, TXF, TXA, TXn), con el guion bajo."""
     file = TDIA_SIS.from_remote_path(pathlib.PureWindowsPath(remote_path))
     assert (file.year, file.month, file.day, file.version) == (year, month, day, version)
     assert file.agent is None

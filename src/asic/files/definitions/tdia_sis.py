@@ -12,8 +12,8 @@ from asic.files.file import AsicFile, FileKind, VisibilityEnum
 
 logger = logging.getLogger(__name__)
 
-# Un valor por concepto para el día (Ley 99, CERE, COM, OCV, CUAGC, IPC, TRM del CAP,
-# regulación primaria de frecuencia, FAZNI, etc.). Especificación XM 2.1.41.
+# Un valor por concepto para el dia (Ley 99, CERE, COM, OCV, CUAGC, IPC, TRM del CAP,
+# regulacion primaria de frecuencia, FAZNI, etc.). Especificacion XM 2.1.41.
 FORMAT = {
     "type": "csv",
     "sep": ";",
@@ -67,14 +67,14 @@ class TDIA_SIS(AsicFile):
 
     def preprocess(self, target: Path | BytesIO | StringIO) -> pd.DataFrame:
         """
-        tdia_sis: información total diaria del sistema. Se publica un archivo por día.
+        tdia_sis: informacion total diaria del sistema. Se publica un archivo por dia.
         versiones: TX1, TX2, TXR, TXF, TXn
 
         El archivo ya trae una fila por concepto; se agrega la fecha del archivo:
             FECHA | CODIGO | DESCRIPCION | VALOR
 
-        - FECHA: día del archivo (MMDD del nombre y año de la carpeta).
-        - VALOR: número (las unidades dependen del CODIGO: $/kWh, $, %, $/USD).
+        - FECHA: dia del archivo (MMDD del nombre y ano de la carpeta).
+        - VALOR: numero (las unidades dependen del CODIGO: $/kWh, $, %, $/USD).
         - Se descartan las filas sin CODIGO o sin VALOR.
         """
         total = self.read(target)
