@@ -12,6 +12,7 @@ from asic.files.definitions.pep import PEP
 from asic.files.definitions.pme import PME
 from asic.files.definitions.ptb import PTB
 from asic.files.definitions.sntie import SNTIE
+from asic.files.definitions.tdia_sis import TDIA_SIS
 from asic.files.definitions.tfroc import TFROC
 from asic.files.definitions.tgrl import TGRL
 from asic.files.definitions.trsd import TRSD
@@ -37,6 +38,7 @@ SUPPORTED_FILE_CLASSES: dict[FileKind, Type[AsicFile]] = {
     FileKind.CURT: CURT,
     FileKind.FRONTERAS: FRONTERAS,
     FileKind.GRIP: GRIP,
+    FileKind.TDIA_SIS: TDIA_SIS,
 }
 
 
