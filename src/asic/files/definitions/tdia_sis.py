@@ -2,18 +2,13 @@ import logging
 from io import BytesIO, StringIO
 from pathlib import Path, PureWindowsPath
 
-# Third party imports
 import pandas as pd
 
 from asic import ASIC_FILE_CONFIG
-
-# Local application imports
 from asic.files.file import AsicFile, FileKind, VisibilityEnum
 
 logger = logging.getLogger(__name__)
 
-# Un valor por concepto para el dia (Ley 99, CERE, COM, OCV, CUAGC, IPC, TRM del CAP,
-# regulacion primaria de frecuencia, FAZNI, etc.). Especificacion XM 2.1.41.
 FORMAT = {
     "type": "csv",
     "sep": ";",

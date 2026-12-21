@@ -9,7 +9,6 @@ from asic.files.file import pattern_to_template
 
 from .conftest import ALL_FILES, TESTFILES
 
-# Codigos de la especificacion de XM (2.1.41 TDIA_SISMMDD.TXn).
 CODIGOS = {
     "VRFP",
     "VTAF",
@@ -87,7 +86,6 @@ def test_tdia_sis_preprocess_values(tdia_sis_file: TDIA_SIS, local_tdia_sis_file
     data = tdia_sis_file.preprocess(local_tdia_sis_file).set_index("CODIGO")
     assert data.loc["TCAP", "VALOR"] == pytest.approx(3912.57)
     assert data.loc["VRFP", "VALOR"] == pytest.approx(152340871.25)
-    # Las descripciones con tildes se leen bien (cp1252).
     assert data.loc["ALYH", "DESCRIPCION"] == "Aportes ley 99 de 1993 para hidr\u00e1ulicos"
 
 
