@@ -215,6 +215,17 @@ ALL_FILES = {
         "version": "000",
         "agent": None,
     },
+    "cliq": {
+        "path": "/RUTA/PUBLICA/DEL/FTP/2023-10/cliq1001.tx2",
+        "kind": "cliq",
+        "visibility": "public",
+        "year": 2023,
+        "month": 10,
+        "day": 1,
+        "extension": ".tx2",
+        "version": "001",
+        "agent": None,
+    },
     "cxcsb": {
         "path": "/RUTA/PUBLICA/DEL/FTP/2026-10/cxcsb10.txf",
         "kind": "cxcsb",
