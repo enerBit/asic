@@ -79,11 +79,11 @@ class FileKind(str, enum.Enum):
     FRONTERAS = "fronteras"
     GRIP = "grip"
     TDIA_SIS = "tdia_sis"
+    CLIQ = "cliq"
 
     # LDCBMR = "ldcbmr"
     # PUBFC = "pubfc"
     # PUBFC_FALLA_HURTO = "pubfc_falla-hurto"
-    # CLIQ = "cliq"
     # DESBM = "desbm"
     # DESBMEX = "desbmex"
     # OEFAGNCH = "oefagnch"
