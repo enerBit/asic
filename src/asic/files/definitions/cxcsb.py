@@ -10,7 +10,8 @@ from asic.files.file import AsicFile, FileKind, VisibilityEnum
 
 logger = logging.getLogger(__name__)
 
-# Conceptos del estandar de informacion del ASIC (seccion 3.2.22). No se usan
+# Conceptos del estandar de informacion del ASIC (seccion 3.2.22), mas ERMICM,
+# que viene en los archivos publicados pero no esta en el estandar. No se usan
 # para rechazar archivos: si XM agrega o renombra uno, se lee igual y se avisa
 # en el log.
 KNOWN_CONCEPTS = [
@@ -21,6 +22,7 @@ KNOWN_CONCEPTS = [
     "F $",
     "VR de la DDVV en $",
     "DE TIE kWh",
+    "ERMICM",
 ]
 
 FORMAT = {
@@ -90,6 +92,7 @@ class CXCSB(AsicFile):
             F $: diferencia entre el valor a distribuir y el valor a recaudar.
             VR de la DDVV en $: valor a recaudar por las compras de DDVV.
             DE TIE kWh: descuento TIE (resolucion CREG 200 de 2017).
+            ERMICM: sin descripcion en el estandar de informacion.
         - VALOR: numero; las unidades las indica el CONCEPTO.
         - Se descartan las filas sin SUBMERCADO o sin VALOR.
         """

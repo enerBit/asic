@@ -58,8 +58,7 @@ def test_cxcsb_validate_raw(cxcsb_file: CXCSB, local_cxcsb_file, caplog):
 def test_cxcsb_preprocess(cxcsb_file: CXCSB, local_cxcsb_file):
     data = cxcsb_file.preprocess(local_cxcsb_file)
     assert list(data.columns) == ["FECHA", "SUBMERCADO", "CONCEPTO", "VALOR"]
-    # 5 submercados x 7 conceptos, menos 4 celdas vacias de "VR de la DDVV en $"
-    assert len(data) == 31
+    assert len(data) == 5 * len(KNOWN_CONCEPTS)
     assert set(data["SUBMERCADO"]) == SUBMERCADOS
     assert set(data["CONCEPTO"]) == set(KNOWN_CONCEPTS)
     assert not data.duplicated(["SUBMERCADO", "CONCEPTO"]).any()
@@ -72,13 +71,24 @@ def test_cxcsb_preprocess_values(cxcsb_file: CXCSB, local_cxcsb_file):
     data = cxcsb_file.preprocess(local_cxcsb_file).set_index(["SUBMERCADO", "CONCEPTO"])["VALOR"]
     assert data["XXA1", "VR $"] == pytest.approx(1000000.25)
     assert data["XXA2", "F $"] == pytest.approx(-250000)
-    assert data["XXB1", "DE TIE kWh"] == pytest.approx(1500.25)
+    assert data["XXB1", "DE TIE kWh"] == pytest.approx(1500.25123456789)
+    assert data["XXB2", "ERMICM"] == pytest.approx(4321.5)
 
 
 def test_cxcsb_preprocess_drops_rows_without_submercado(cxcsb_file: CXCSB):
     raw = b"SUBMERCADO; VR $\r\n XXA1 ;1.5\r\n;2\r\n  ;3\r\n"
     data = cxcsb_file.preprocess(BytesIO(raw))
     assert data[["SUBMERCADO", "CONCEPTO", "VALOR"]].values.tolist() == [["XXA1", "VR $", 1.5]]
+
+
+def test_cxcsb_preprocess_drops_empty_values(cxcsb_file: CXCSB):
+    raw = b"SUBMERCADO;VR $;VD $\r\nXXA1;1.5;\r\nXXA2;0;2\r\n"
+    data = cxcsb_file.preprocess(BytesIO(raw))
+    assert data[["SUBMERCADO", "CONCEPTO", "VALOR"]].values.tolist() == [
+        ["XXA1", "VR $", 1.5],
+        ["XXA2", "VD $", 2.0],
+        ["XXA2", "VR $", 0.0],
+    ]
 
 
 def test_cxcsb_new_concept_is_accepted_with_warning(cxcsb_file: CXCSB, caplog):
