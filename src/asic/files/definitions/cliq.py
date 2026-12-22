@@ -85,7 +85,7 @@ class CLIQ(AsicFile):
         - Se descartan las filas sin AGENTE o sin VALOR.
         """
         total = self.read(target)
-        total.columns = [str(c).strip() for c in total.columns]
+        total = total.rename(columns=lambda c: str(c).strip())
         total["AGENTE"] = total["AGENTE"].str.strip()
         total["TIPO AGENTE"] = total["TIPO AGENTE"].str.strip()
         total = total[total["AGENTE"].notna() & (total["AGENTE"] != "")]
