@@ -1,15 +1,52 @@
+import logging
 import pathlib
+from io import BytesIO
 
 import pandas as pd
 import pytest
 from pytest import fixture
 
-from asic.files.definitions.cliq import CLIQ, CONCEPTOS
+from asic.files.definitions.cliq import CLIQ, KNOWN_CONCEPTS
 from asic.files.file import pattern_to_template
 
 from .conftest import ALL_FILES, TESTFILES
 
 N_AGENTES = 106
+
+MERITO = "COMPRAS BOLSA CON SALDO NETO TIE M\u00c9RITO ($)"
+
+CONCEPTOS = [
+    "VENTAS BOLSA kwh",
+    "VENTAS DESVIACION kwh",
+    "VENTAS BOLSA $",
+    "VENTAS DESVIACION $",
+    "COMPRAS BOLSA kwh",
+    "COMPRAS BOLSA $",
+    MERITO,
+]
+
+HEADER_SIN_KWH = [
+    "AGENTE",
+    "TIPO AGENTE",
+    "VENTAS BOLSA ",
+    "VENTAS DESVIACION ",
+    "VENTAS BOLSA $",
+    "VENTAS DESVIACION $",
+    "COMPRAS BOLSA ",
+    "COMPRAS BOLSA $",
+    MERITO,
+]
+
+FILAS_SIN_KWH = [
+    ["ADCC", "C", "115225.6", "0", "83462622.86", "0", "0", "0", "0"],
+    ["AESC", "C", ".24", "0", "180.41", "0", "0", "0", "0"],
+    ["ATEC", "C", "4251.42", "9993.05", "2927243.2", "5161934.67", "1479426.94", "1187864879.49", "0"],
+]
+
+
+def _cliq_bytes(header: list[str], rows: list[list[str]]) -> bytes:
+    lines = [";".join(header), *(";".join(r) for r in rows)]
+    return ("\r\n".join(lines) + "\r\n").encode("cp1252")
 
 
 @fixture
@@ -70,7 +107,61 @@ def test_cliq_preprocess_values(cliq_file: CLIQ, local_cliq_file):
     assert data[("ADCC", "VENTAS BOLSA $")] == pytest.approx(101994629.39)
     assert data[("CASC", "VENTAS DESVIACION $")] == pytest.approx(10685791.24)
     assert data[("CASC", "COMPRAS BOLSA $")] == pytest.approx(198777930.42)
-    assert data[("CASC", "COMPRAS BOLSA CON SALDO NETO TIE M\u00c9RITO ($)")] == pytest.approx(0)
+    assert data[("CASC", MERITO)] == pytest.approx(0)
+
+
+def test_cliq_known_concepts_cover_both_formats():
+    stripped = {c.strip() for c in HEADER_SIN_KWH[2:]}
+    assert set(CONCEPTOS) <= set(KNOWN_CONCEPTS)
+    assert stripped <= set(KNOWN_CONCEPTS)
+
+
+def test_cliq_validate_raw_format_sin_kwh(cliq_file: CLIQ, caplog):
+    with caplog.at_level(logging.WARNING, logger="asic.files.file"):
+        assert cliq_file.validate_raw(_cliq_bytes(HEADER_SIN_KWH, FILAS_SIN_KWH))
+    assert caplog.text == ""
+
+
+def test_cliq_preprocess_format_sin_kwh(cliq_file: CLIQ):
+    data = cliq_file.preprocess(BytesIO(_cliq_bytes(HEADER_SIN_KWH, FILAS_SIN_KWH)))
+    assert list(data.columns) == ["FECHA", "AGENTE", "TIPO AGENTE", "CONCEPTO", "VALOR"]
+    assert len(data) == len(FILAS_SIN_KWH) * 7
+    assert set(data["CONCEPTO"]) == {c.strip() for c in HEADER_SIN_KWH[2:]}
+    valores = data.set_index(["AGENTE", "CONCEPTO"])["VALOR"]
+    assert valores[("ADCC", "VENTAS BOLSA")] == pytest.approx(115225.6)
+    assert valores[("AESC", "VENTAS BOLSA")] == pytest.approx(0.24)
+    assert valores[("ATEC", "COMPRAS BOLSA $")] == pytest.approx(1187864879.49)
+
+
+def test_cliq_validate_raw_new_concept_logs_warning(cliq_file: CLIQ, caplog):
+    header = ["AGENTE", "TIPO AGENTE", "VENTAS BOLSA $", "CONCEPTO NUEVO XM ($)"]
+    with caplog.at_level(logging.WARNING, logger="asic.files.file"):
+        assert cliq_file.validate_raw(_cliq_bytes(header, [["XXXC", "C", "1", "2"]]))
+    assert "CONCEPTO NUEVO XM ($)" in caplog.text
+    assert "VENTAS BOLSA $" not in caplog.text
+
+
+def test_cliq_validate_raw_removed_concept(cliq_file: CLIQ, caplog):
+    header = ["AGENTE", "TIPO AGENTE", "VENTAS BOLSA $"]
+    with caplog.at_level(logging.WARNING, logger="asic.files.file"):
+        assert cliq_file.validate_raw(_cliq_bytes(header, [["XXXC", "C", "1"]]))
+    assert caplog.text == ""
+
+
+@pytest.mark.parametrize("missing", ["AGENTE", "TIPO AGENTE"])
+def test_cliq_validate_raw_missing_id_column(cliq_file: CLIQ, caplog, missing):
+    header = [c for c in ["AGENTE", "TIPO AGENTE", "VENTAS BOLSA $"] if c != missing]
+    with caplog.at_level(logging.ERROR, logger="asic.files.file"):
+        assert not cliq_file.validate_raw(_cliq_bytes(header, [["XXXC", "1"]]))
+    assert missing in caplog.text
+
+
+def test_cliq_preprocess_new_concept(cliq_file: CLIQ):
+    header = ["AGENTE", "TIPO AGENTE", "VENTAS BOLSA $", " CONCEPTO NUEVO XM ($)"]
+    data = cliq_file.preprocess(BytesIO(_cliq_bytes(header, [["XXXC", "C", "1", "2.5"]])))
+    assert set(data["CONCEPTO"]) == {"VENTAS BOLSA $", "CONCEPTO NUEVO XM ($)"}
+    assert pd.api.types.is_float_dtype(data["VALOR"])
+    assert data.loc[data["CONCEPTO"] == "CONCEPTO NUEVO XM ($)", "VALOR"].item() == 2.5
 
 
 @pytest.mark.parametrize(
