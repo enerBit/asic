@@ -215,4 +215,15 @@ ALL_FILES = {
         "version": "000",
         "agent": None,
     },
+    "cxcsb": {
+        "path": "/RUTA/PUBLICA/DEL/FTP/2026-10/cxcsb10.txf",
+        "kind": "cxcsb",
+        "visibility": "public",
+        "year": 2026,
+        "month": 10,
+        "day": None,
+        "extension": ".txf",
+        "version": "003",
+        "agent": None,
+    },
 }

@@ -79,6 +79,7 @@ class FileKind(str, enum.Enum):
     FRONTERAS = "fronteras"
     GRIP = "grip"
     TDIA_SIS = "tdia_sis"
+    CXCSB = "cxcsb"
 
     # LDCBMR = "ldcbmr"
     # PUBFC = "pubfc"
