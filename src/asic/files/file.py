@@ -80,6 +80,7 @@ class FileKind(str, enum.Enum):
     GRIP = "grip"
     TDIA_SIS = "tdia_sis"
     CLIQ = "cliq"
+    CXCSB = "cxcsb"
 
     # LDCBMR = "ldcbmr"
     # PUBFC = "pubfc"

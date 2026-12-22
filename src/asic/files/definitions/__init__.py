@@ -6,6 +6,7 @@ from asic.files.definitions.afac import AFAC
 from asic.files.definitions.balcttos import BALCTTOS
 from asic.files.definitions.cliq import CLIQ
 from asic.files.definitions.curt import CURT
+from asic.files.definitions.cxcsb import CXCSB
 from asic.files.definitions.dspcttos import DSPCTTOS
 from asic.files.definitions.fronteras import FRONTERAS
 from asic.files.definitions.grip import GRIP
@@ -40,6 +41,7 @@ SUPPORTED_FILE_CLASSES: dict[FileKind, Type[AsicFile]] = {
     FileKind.FRONTERAS: FRONTERAS,
     FileKind.GRIP: GRIP,
     FileKind.TDIA_SIS: TDIA_SIS,
+    FileKind.CXCSB: CXCSB,
     FileKind.CLIQ: CLIQ,
 }
 
